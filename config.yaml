@@ -1,0 +1,40 @@
+model:
+  type: TSRWKV
+  args:
+    in_channels: 1
+    num_classes: 1
+    img_size: 64
+    encoder_pretrained_path: /home/ubuntu/TS-RWKV/model/pretrained/net_S.pth
+
+
+loss:
+  type: BCELoss
+  args: {}
+
+
+optimizer:
+  type: AdamW
+  args:
+    lr: 1e-4
+    weight_decay: 1e-5
+
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 40
+
+epochs: 40
+save_dir: saved_chuac/
+val_per_epochs: 1
+save_period: 1
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: true
+fast_DTI: false
+amp: true
+tta: false
+CCC: false
+deep_supervision: true
+ds_weights: [1, 0.4, 0.3, 0.2]
+learnable_ds_weights: False
